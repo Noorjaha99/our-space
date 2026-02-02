@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ff6699, #ff99cc); /* Bright pink gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Card */
+.card {
+    background: white; /* White card */
+    padding: 28px;
+    border-radius: 22px;
+    text-align: center;
+    width: 340px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+h1, p {
+    color: #ff3366; /* Pink text inside card */
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 22px;
+    border: 1px solid #ff3366;
+    text-align: center;
+    font-size: 16px;
+    background: #ffe6f0;
+    color: #ff3366;
+}
+
+input::placeholder {
+    color: #ff99cc;
+}
+
+button {
+    margin-top: 16px;
+    padding: 10px 30px;
+    border-radius: 22px;
+    border: none;
+    background: #ff3366; /* Pink button */
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#error {
+    color: #ff6699;
+    margin-top: 8px;
+    display: none;
+}
+
+#loveContent {
+    display: none;
+}
+
+/* Falling hearts */
+.heart {
+    position: absolute;
+    pointer-events: none;
+    font-size: 24px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-30px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Party bombs */
+.bomb {
+    position: absolute;
+    font-size: 24px;
+    pointer-events: none;
+    animation: explode 1s ease forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0.2); opacity: 1; }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div class="card" id="lock">
+    <h1>To My Love ❤️</h1>
+    <p>Only you can open this 💕</p>
+    <input type="password" id="password" placeholder="Enter password 💖">
+    <br>
+    <button onclick="checkPassword()">Open 💗</button>
+    <div id="error">"Almost! 💗 Don’t give up, cutie 😘"</div>
+</div>
+
+<!-- LOVE MESSAGE -->
+<div class="card" id="loveContent">
+    <h1>Hey Love 💕</h1>
+    <p>
+	Tried this for you , Hope you liked it !! 🥰 <br><br>
+        I love you Babyluu 😘<br><br>
+    </p>
+</div>
+
+<script>
+const correctPassword = "Baby200053";
+
+// Password check + party bombs
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+        document.getElementById("lock").style.display = "none";
+
+        // Party bombs
+        for (let i = 0; i < 50; i++) {
+            const bomb = document.createElement("div");
+            bomb.className = "bomb";
+            bomb.innerHTML = "🎉✨💖";
+            bomb.style.left = Math.random() * window.innerWidth + "px";
+            bomb.style.top = Math.random() * window.innerHeight + "px";
+            document.body.appendChild(bomb);
+            setTimeout(() => bomb.remove(), 1200);
+        }
+
+        // Show love message after short delay
+        setTimeout(() => {
+            document.getElementById("loveContent").style.display = "block";
+        }, 800);
+
+    } else {
+        document.getElementById("error").style.display = "block";
+    }
+}
+
+// Falling hearts from top (red, pink + kissing face with heart 😘)
+const heartsArray = ["❤️","💖","💗","💘","😘"];
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = heartsArray[Math.floor(Math.random() * heartsArray.length)];
+    
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = "-30px"; // start above top
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s"; // random speed
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}, 500);
+
+// Heart follows mouse
+// Burst hearts at mouse pointer
+document.addEventListener("mousemove", function(e) {
+    // Only create a short burst per move
+    const burstCount = 5; // number of hearts per burst
+    for (let i = 0; i < burstCount; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️"; // heart emoji
+        heart.style.position = "absolute";
+        heart.style.left = e.pageX + "px";
+        heart.style.top = e.pageY + "px";
+        heart.style.fontSize = (15 + Math.random() * 10) + "px";
+        heart.style.pointerEvents = "none";
+        heart.style.opacity = 1;
+        heart.style.transition = "all 0.8s ease-out";
+
+        document.body.appendChild(heart);
+
+        // Random offset for flying effect
+        const offsetX = (Math.random() - 0.5) * 50; // -25 to +25 px
+        const offsetY = (Math.random() - 0.5) * 50; // -25 to +25 px
+
+        // Animate the heart
+        setTimeout(() => {
+            heart.style.left = e.pageX + offsetX + "px";
+            heart.style.top = e.pageY + offsetY + "px";
+            heart.style.opacity = 0;
+            heart.style.transform = "scale(1.3)";
+        }, 10);
+
+        // Remove heart after animation
+        setTimeout(() => heart.remove(), 900);
+    }
+});
+
+</script>
+
+</body>
+</html>
